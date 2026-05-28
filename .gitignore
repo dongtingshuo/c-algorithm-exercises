@@ -1,0 +1,21 @@
+.DS_Store
+.vscode/
+
+# Build outputs
+*.o
+*.out
+*.exe
+
+# Local binaries
+八皇后/八皇后问题
+背包/背包问题
+哈夫曼/哈夫曼编码
+滑雪场/滑雪场问题
+木棒加工/木棒加工问题
+
+# Huffman runtime outputs
+哈夫曼/huffman
+哈夫曼/codefile
+哈夫曼/codeprint
+哈夫曼/textfile
+哈夫曼/treeprint
