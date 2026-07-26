@@ -1,0 +1,25 @@
+name: Bug report / 缺陷报告
+description: Report a reproducible algorithm or portability problem / 报告可复现的算法或兼容性问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: exercise
+    attributes:
+      label: Exercise / 题目
+      options: [Eight Queens, Knapsack, Huffman, Skiing, Wooden Sticks]
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction / 复现步骤
+      description: Include input, command, compiler, and observed output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / 预期行为
+    validations:
+      required: true

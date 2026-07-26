@@ -2,6 +2,7 @@
 .vscode/
 
 # Build outputs
+build*/
 *.o
 *.out
 *.exe
