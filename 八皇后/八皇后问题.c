@@ -78,7 +78,7 @@ void solve_queens(int row)
 /**
  * 主函数
  */
-int main()
+int main(void)
 {
     printf("=== 八皇后问题求解程序 ===\n");
     printf("开始求解八皇后问题...\n\n");
@@ -90,4 +90,3 @@ int main()
 
     return 0;
 }
-

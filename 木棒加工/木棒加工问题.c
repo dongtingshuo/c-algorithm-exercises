@@ -28,6 +28,7 @@ typedef struct
 Stick sticks[MAX_STICKS];   // 木棒数组，存储所有木棒的信息
 int n;                      // 木棒的总数量
 int best_order[MAX_STICKS]; // 最佳加工顺序数组，存储木棒的原始索引
+int processing_group[MAX_STICKS]; // 每根木棒所属的加工组
 
 /**
  * 比较函数 - 用于qsort排序
@@ -38,13 +39,15 @@ int best_order[MAX_STICKS]; // 最佳加工顺序数组，存储木棒的原始�
  */
 int compare(const void *a, const void *b)
 {
-    Stick *sa = (Stick *)a;        // 将void指针转换为Stick指针
-    Stick *sb = (Stick *)b;        // 将void指针转换为Stick指针
+    const Stick *sa = (const Stick *)a;
+    const Stick *sb = (const Stick *)b;
     if (sa->length != sb->length)  // 如果两根木棒长度不同
     {
-        return sa->length - sb->length;  // 按长度升序排列
+        return sa->length < sb->length ? -1 : 1;
     }
-    return sa->weight - sb->weight;      // 长度相同时按重量升序排列
+    if (sa->weight == sb->weight)
+        return 0;
+    return sa->weight < sb->weight ? -1 : 1;
 }
 
 /**
@@ -53,10 +56,10 @@ int compare(const void *a, const void *b)
  * 每组只需要1分钟准备时间，目标是最小化组数
  * @return: 返回最少需要的准备时间（分钟）
  */
-int solve()
+int solve(void)
 {
     // 第一步：对所有木棒进行排序，便于后续贪心选择
-    qsort(sticks, n, sizeof(Stick), compare);
+    qsort(sticks, (size_t)n, sizeof(Stick), compare);
 
     int time = 0;        // 记录总的准备时间（即组数）
     int order_count = 0; // 记录已经加工的木棒数量
@@ -81,7 +84,9 @@ int solve()
                 sticks[i].weight >= last_weight)      // 重量满足递增要求
             {
                 sticks[i].used = true;                // 标记木棒为已使用
-                best_order[order_count++] = sticks[i].index; // 记录加工顺序
+                best_order[order_count] = sticks[i].index; // 记录加工顺序
+                processing_group[order_count] = time;
+                order_count++;
                 last_length = sticks[i].length;      // 更新组内最后一根木棒的长度
                 last_weight = sticks[i].weight;      // 更新组内最后一根木棒的重量
             }
@@ -94,21 +99,30 @@ int solve()
 /**
  * 主函数 - 程序入口点
  */
-int main()
+int main(void)
 {
     // 输出程序标题和算法信息
     printf("=== 木棒加工问题求解 ===\n");
 
     // 第一步：输入木棒数量
     printf("请输入木棒数量: ");
-    scanf("%d", &n);                    // 读取木棒总数，存储到全局变量n中
+    if (scanf("%d", &n) != 1 || n <= 0 || n > MAX_STICKS)
+    {
+        fprintf(stderr, "错误：木棒数量必须在 1 到 %d 之间。\n", MAX_STICKS);
+        return 1;
+    }
 
     // 第二步：逐个输入每根木棒的长度和重量
     printf("请输入每根木棒的长度和重量:\n");
     for (int i = 0; i < n; i++)         // 循环读取n根木棒的信息
     {
         printf("木棒%d: ", i + 1);       // 提示用户输入第i+1根木棒
-        scanf("%d %d", &sticks[i].length, &sticks[i].weight); // 读取长度和重量
+        if (scanf("%d %d", &sticks[i].length, &sticks[i].weight) != 2 ||
+            sticks[i].length <= 0 || sticks[i].weight <= 0)
+        {
+            fprintf(stderr, "错误：长度和重量必须是正整数。\n");
+            return 1;
+        }
         sticks[i].index = i;            // 记录木棒的原始索引编号
         sticks[i].used = false;         // 初始化为未使用状态
     }
@@ -119,24 +133,29 @@ int main()
     // 第四步：输出求解结果
     printf("\n=== 结果 ===\n");
     printf("最少准备时间: %d分钟\n", min_time);  // 输出最少准备时间
-    printf("加工顺序: ");                        // 输出加工顺序提示
+    printf("加工分组:\n");
 
-    // 输出具体的加工顺序（按找到的最佳顺序）
-    for (int i = 0; i < n; i++)         // 遍历最佳加工顺序数组
+    int current_group = 0;
+    for (int i = 0; i < n; i++)
     {
+        if (processing_group[i] != current_group)
+        {
+            current_group = processing_group[i];
+            printf("组%d: ", current_group);
+        }
         for (int j = 0; j < n; j++)     // 在原木棒数组中查找对应的木棒
         {
             if (sticks[j].index == best_order[i])  // 找到索引匹配的木棒
             {
                 printf("(%d,%d)", sticks[j].length, sticks[j].weight); // 输出长度和重量
-                if (i < n - 1)          // 如果不是最后一根木棒
-                    printf(" ");        // 输出空格分隔符
+                if (i + 1 < n && processing_group[i + 1] == current_group)
+                    printf(" ");
+                else
+                    printf("\n");
                 break;                  // 找到后跳出内层循环
             }
         }
     }
-    printf("\n");                       // 输出换行符
 
     return 0;                           // 程序正常结束，返回0
 }
-

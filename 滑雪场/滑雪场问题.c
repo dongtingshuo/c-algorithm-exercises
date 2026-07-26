@@ -9,9 +9,7 @@
  */
 
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
-#include <math.h>
 
 #define MAX_SIZE 100   // 定义最大滑雪场大小为100x100的常量
 #define MAX_PATH 10000 // 定义最大路径长度为10000的常量
@@ -73,7 +71,7 @@ int dfs(int x, int y)
  * 核心求解函数 - 找到滑雪场中的最长滑行路径
  * 遍历所有位置，计算每个位置开始的最长路径，找出全局最优解
  */
-void solve()
+void solve(void)
 {
     // 初始化动态规划数组，将所有元素设置为-1，表示尚未计算
     memset(dp, -1, sizeof(dp));
@@ -135,13 +133,18 @@ void build_path(int x, int y, int target_length, int depth)
  * 主函数 - 程序的入口点
  * 负责数据输入、算法调用和结果输出
  */
-int main()
+int main(void)
 {
     printf("=== 滑雪场问题求解 ===\n"); // 输出程序标题
 
     // 数据输入阶段
     printf("请输入行数和列数: "); // 提示用户输入滑雪场的维度
-    scanf("%d %d", &rows, &cols); // 读取滑雪场的行数和列数
+    if (scanf("%d %d", &rows, &cols) != 2 || rows <= 0 || rows > MAX_SIZE ||
+        cols <= 0 || cols > MAX_SIZE)
+    {
+        fprintf(stderr, "错误：行列数必须在 1 到 %d 之间。\n", MAX_SIZE);
+        return 1;
+    }
 
     printf("请输入高度矩阵:\n"); // 提示用户输入高度数据
     // 双重循环读取滑雪场的高度数据
@@ -149,7 +152,11 @@ int main()
     {
         for (int j = 0; j < cols; j++) // 遍历每一列
         {
-            scanf("%d", &height[i][j]); // 读取位置(i,j)的高度值
+            if (scanf("%d", &height[i][j]) != 1)
+            {
+                fprintf(stderr, "错误：高度矩阵数据不足或格式无效。\n");
+                return 1;
+            }
         }
     }
 

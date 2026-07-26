@@ -1,4 +1,8 @@
-# Data Structures & Algorithms / 数据结构与算法练习
+# C Algorithm Exercises / C 语言算法练习
+
+[![CI](https://github.com/dongtingshuo/c-algorithm-exercises/actions/workflows/ci.yml/badge.svg)](https://github.com/dongtingshuo/c-algorithm-exercises/actions/workflows/ci.yml)
+[![Language: C11](https://img.shields.io/badge/language-C11-315b4a.svg)](CMakeLists.txt)
+[![License: MIT](https://img.shields.io/badge/license-MIT-315b4a.svg)](LICENSE)
 
 English | 中文
 
@@ -33,7 +37,16 @@ English | 中文
 
 ## Unified Build Command / 统一编译方式
 
-Run the following command in the corresponding problem directory. / 在对应目录下执行：
+Recommended CMake workflow / 推荐的 CMake 工作流：
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DALGORITHMS_ENABLE_SANITIZERS=ON
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+To compile a single exercise manually, run the following command in its
+directory. / 如需单独编译某道题，可在对应目录执行：
 
 ```bash
 gcc -std=c11 -O2 -Wall -Wextra -o 程序名 源文件名.c
@@ -96,3 +109,8 @@ gcc -std=c11 -O2 -Wall -Wextra -o 八皇后问题 八皇后问题.c
 ## License / 许可协议
 
 MIT License. See [LICENSE](LICENSE). / MIT License，详见 [LICENSE](LICENSE)。
+
+## Contributing and security / 贡献与安全
+
+- [Contributing guide / 贡献指南](CONTRIBUTING.md)
+- [Security policy / 安全策略](SECURITY.md)
