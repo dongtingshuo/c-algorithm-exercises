@@ -1,6 +1,7 @@
 # C Algorithm Exercises / C 语言算法练习
 
 [![CI](https://github.com/dongtingshuo/c-algorithm-exercises/actions/workflows/ci.yml/badge.svg)](https://github.com/dongtingshuo/c-algorithm-exercises/actions/workflows/ci.yml)
+[![Docs](https://github.com/dongtingshuo/c-algorithm-exercises/actions/workflows/docs.yml/badge.svg)](https://github.com/dongtingshuo/c-algorithm-exercises/actions/workflows/docs.yml)
 [![Language: C11](https://img.shields.io/badge/language-C11-315b4a.svg)](CMakeLists.txt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-315b4a.svg)](LICENSE)
 
@@ -114,3 +115,5 @@ MIT License. See [LICENSE](LICENSE). / MIT License，详见 [LICENSE](LICENSE)�
 
 - [Contributing guide / 贡献指南](CONTRIBUTING.md)
 - [Security policy / 安全策略](SECURITY.md)
+
+[Documentation source / 文档统一来源](docs/DOCUMENTATION_SOURCE.md)

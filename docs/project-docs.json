@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "values": {
+    "title": "C Algorithm Exercises / C 语言算法练习",
+    "summary_en": "This repository contains C implementations of five classic algorithm problems, with test data and run instructions. It is suitable for algorithm practice, coursework review, and portfolio display.",
+    "summary_zh": "本仓库收录 5 个经典算法题的 C 语言实现，包含测试数据与运行说明，适合算法练习、课程复习与项目展示。"
+  },
+  "outputs": [
+    {
+      "template": "docs/readme-templates/github.README.md.in",
+      "output": "README.md"
+    }
+  ]
+}
